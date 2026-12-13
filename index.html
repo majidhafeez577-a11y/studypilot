@@ -35,11 +35,12 @@ label{font-size:14px;font-weight:600}.auth{max-width:400px;margin:60px auto}.err
 .hide{display:none!important}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 @media(max-width:760px){.app{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--bd);padding:8px}.side a{white-space:nowrap}.main{padding:18px}nav.top .links{display:none}}
 </style></head><body>
-<nav class="top"><div class="w"><a class="logo" href="#home">Study<b>Pilot</b> AI</a><span class="links row"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></span><span class="sp"></span><span id="navr"></span></div></nav>
+<nav class="top"><div class="w"><a class="logo" href="#home">Study<b>Pilot</b> AI</a><span class="links row"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#pay">Pay</a></span><span class="sp"></span><span id="navr"></span></div></nav>
 <div id="v"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 /* ===== CONFIG: edit prices, limits and features here ===== */
+const PAY={number:"03188631471",title:"Majid Hafeez",whatsapp:"03188631471",pkr:{pro:1000,premium:2500}}; /* <-- EDIT THESE 3 LINES */
 const CONFIG={currency:"$",period:"month",plans:{
  free:{name:"Free",price:0,credits:10,docs:3,maxPages:30,tools:["theory","mcq"],perks:["10 AI credits / month","3 lecture uploads","Basic PDF processing (30 pages)","Theory questions and MCQs"]},
  pro:{name:"Student Pro",price:9,credits:100,docs:25,maxPages:150,tools:["theory","mcq","flash","mock"],perks:["100 AI credits / month","25 lecture uploads","Advanced explanations","Flashcards and mock exams"]},
@@ -73,6 +74,9 @@ const home=()=>`<header class="hero"><div class="w"><span class="tag">Turn your 
 <details><summary>Are the answers always correct?</summary><p class="mu">AI can make mistakes. Check important facts against your lecturer's material.</p></details>
 <details><summary>What is an AI credit?</summary><p class="mu">Each generation uses credits: 1 for theory, MCQs and flashcards; 2 for a mock exam.</p></details>
 <details><summary>Can I cancel anytime?</summary><p class="mu">Yes. Paid plans are monthly with no lock-in.</p></details></div></section>
+<section class="s" id="pay"><div class="w" style="max-width:720px"><h2>How to pay (Pakistan)</h2><div class="card"><ol class="mu" style="padding-left:20px;margin:0 0 14px"><li>Choose a plan and send the amount by <b>Easypaisa</b> to the account below.</li><li>Send the payment screenshot on WhatsApp with your signup email.</li><li>We activate your plan after we confirm the payment in our account.</li></ol>
+<p style="margin:0"><b>Easypaisa number:</b> ${esc(PAY.number)}<br><b>Account title:</b> ${esc(PAY.title)}<br><span class="mu">Student Pro: Rs ${PAY.pkr.pro}/month · Premium: Rs ${PAY.pkr.premium}/month</span></p>
+<p style="margin:14px 0 0"><a class="btn" href="https://wa.me/${PAY.whatsapp}?text=Hi%2C%20I%20paid%20for%20StudyPilot%20AI.%20My%20email%3A%20" target="_blank" rel="noopener">Send screenshot on WhatsApp</a></p></div></div></section>
 <footer><div class="w"><a href="#home">Contact</a><a href="#home">Privacy</a><a href="#home">Terms</a><p style="margin-top:12px">© 2026 StudyPilot AI. Not medical advice.</p></div></footer>`;
 const auth=m=>`<div class="auth card"><h2>${m=="login"?"Welcome back":"Create your account"}</h2><p class="mu">${m=="login"?"Log in to continue.":"Free plan, no card needed."}</p>
 ${m=="signup"?'<label>Name</label><input id="an" autocomplete="name">':""}<label>Email</label><input id="ae" type="email" autocomplete="email"><label>Password (8+ characters)</label><input id="ap" type="password" autocomplete="${m=="login"?"current-password":"new-password"}">
@@ -93,9 +97,9 @@ const tool=k=>{const t=TOOLS[k],ok=PLAN().tools.includes(k);if(!ok)return `<h2>$
 return `<h2>${t[1]} ${t[0]}</h2><div class="card"><div class="g g3"><div><label>Lecture</label><select id="sd">${D.docs.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("")}</select></div><div><label>How many</label><select id="sn">${[5,10,15,20].map(n=>`<option>${n}</option>`).join("")}</select></div>
 ${k=="theory"||k=="mcq"?'<div><label>Explanation level</label><select id="sl"><option value="beginner-friendly">Beginner</option><option value="advanced">Advanced</option></select></div>':""}</div>
 ${D.docs.length?"":'<p class="mu">Upload a lecture first.</p>'}<button class="btn" id="gen" ${D.docs.length?"":"disabled"}>Generate (${CONFIG.cost[k]} credit${CONFIG.cost[k]>1?"s":""})</button> <span class="mu">${D.credits} credits left</span><div class="err" id="er"></div></div><div id="out" style="margin-top:18px"></div>`};
-const acct=()=>`<h2>Account</h2><div class="card"><p><b>${esc(me)}</b><br><span class="mu">Plan: ${PLAN().name} · ${D.credits} credits left</span></p><div class="g g3">${PL.map(([k,p])=>`<div class="card ${k==D.plan?"pop":""}"><b>${p.name}</b><div class="price" style="font-size:1.5rem">${money(p.price)}</div><ul>${p.perks.map(x=>`<li>${x}</li>`).join("")}</ul>${k==D.plan?'<span class="pill">Current</span>':`<button class="btn s" data-plan="${k}">Switch (demo)</button>`}</div>`).join("")}</div><p class="mu" style="font-size:13px">Demo: switching plans does not charge. Connect a payment provider such as Stripe before launch.</p><button class="btn o" id="lo">Log out</button></div>`;
+const acct=()=>`<h2>Account</h2><div class="card"><p><b>${esc(me)}</b><br><span class="mu">Plan: ${PLAN().name} · ${D.credits} credits left</span></p><div class="g g3">${PL.map(([k,p])=>`<div class="card ${k==D.plan?"pop":""}"><b>${p.name}</b><div class="price" style="font-size:1.5rem">${money(p.price)}</div><ul>${p.perks.map(x=>`<li>${x}</li>`).join("")}</ul>${k==D.plan?'<span class="pill">Current</span>':`<button class="btn s" data-plan="${k}">Switch (demo)</button>`}</div>`).join("")}</div><p class="mu" style="font-size:13px">To upgrade for real, <a href="#pay">pay by Easypaisa</a> and send the screenshot. Demo: switching plans does not charge. Connect a payment provider such as Stripe before launch.</p><button class="btn o" id="lo">Log out</button></div>`;
 /* ===== AI ===== */
-let SM=null;async function ai(prompt){if(!SM)SM=await claude.use("sample");if(!SM)throw new Error("AI is unavailable in this view.");return SM.json(prompt,{modelTier:"default"})}
+let SM=null;async function ai(prompt){if(typeof claude==="undefined")throw new Error("AI backend is not connected on this website yet.");if(!SM)SM=await claude.use("sample");if(!SM)throw new Error("AI is unavailable in this view.");return SM.json(prompt,{modelTier:"default"})}
 const ctx=d=>"LECTURE TEXT:\n"+d.text;
 async function generate(k){const d=D.docs.find(x=>x.id==$("#sd").value),n=+$("#sn").value,lv=$("#sl")?.value||"clear",c=CONFIG.cost[k],er=$("#er");
 if(D.credits<c){er.textContent="Not enough credits. Upgrade your plan.";return}
@@ -123,7 +127,7 @@ const d={id:Date.now(),name:f.name,pages:pdf.numPages,chars:t.length,text:t.slic
 up.textContent="Identifying key topics…";try{const r=await ai(`List the 6 to 8 most important concepts in this lecture as a JSON array of short strings. Return ONLY JSON.\n\n${ctx(d)}`);d.topics=(Array.isArray(r)?r:r.topics||[]).slice(0,8).map(String)}catch(e){}
 D.docs.push(d);save();route()}catch(e){er.textContent="Could not read this PDF.";up.textContent=""}}
 /* ===== router ===== */
-function route(){const h=(location.hash||"#home").slice(1),pub=["home","features","pricing","faq"].includes(h),V=$("#v");
+function route(){const h=(location.hash||"#home").slice(1),pub=["home","features","pricing","faq","pay"].includes(h),V=$("#v");
 if(!me&&!pub&&h!="login"&&h!="signup")return location.hash="#login";
 if(me&&(h=="login"||h=="signup"))return location.hash="#dashboard";
 $("#navr").innerHTML=me?`<a class="btn s" href="#dashboard">Dashboard</a>`:`<a href="#login" style="margin-right:12px">Log in</a><a class="btn s" href="#signup">Get started</a>`;
