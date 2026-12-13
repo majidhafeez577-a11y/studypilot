@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>StudyPilot AI</title>
+<meta name="claude:search" content="StudyPilot AI is an AI study platform for university students. Upload lecture PDFs and generate theory questions, MCQs, flashcards and mock exams. Clean navy and blue SaaS design with landing page, pricing, sign-up and dashboard, similar to Notion or Linear.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--bg2:#f5f8fd;--tx:#0b1b3a;--mu:#5b6b88;--bd:#e3e9f3;--pr:#2563eb;--prd:#0b2a6b;--ok:#15803d;--bad:#b91c1c;--sh:0 4px 18px rgba(11,27,58,.07)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a1226;--bg2:#101a33;--tx:#e8eefc;--mu:#98a6c3;--bd:#22304f;--pr:#5b8cff;--prd:#9db8ff;--ok:#4ade80;--bad:#f87171;--sh:0 4px 18px rgba(0,0,0,.4)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a1226;--bg2:#101a33;--tx:#e8eefc;--mu:#98a6c3;--bd:#22304f;--pr:#5b8cff;--prd:#9db8ff;--ok:#4ade80;--bad:#f87171;--sh:0 4px 18px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em;color:var(--tx)}h1{font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+a{color:var(--pr);text-decoration:none}p{margin:0 0 1em}.mu{color:var(--mu)}.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;border:1px solid var(--pr);background:var(--pr);color:#fff;padding:10px 18px;border-radius:10px;font:600 15px inherit;cursor:pointer;transition:.15s}
+.btn:hover{filter:brightness(1.1)}.btn.o{background:transparent;color:var(--pr)}.btn.s{padding:6px 12px;font-size:13px}.btn:disabled{opacity:.5;cursor:wait}
+.card{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:22px;box-shadow:var(--sh)}
+.g{display:grid;gap:16px}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0px)}
+nav.top .w{display:flex;align-items:center;gap:18px;height:60px}nav.top .sp{flex:1}.logo{font-weight:800;color:var(--prd);font-size:18px}.logo b{color:var(--pr)}
+.hero{padding:70px 0 50px;text-align:center;background:linear-gradient(var(--bg2),var(--bg))}.hero p{max-width:620px;margin:0 auto 24px;font-size:1.15rem}
+.tag{display:inline-block;background:var(--bg2);border:1px solid var(--bd);color:var(--pr);padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600;margin-bottom:16px}
+section.s{padding:56px 0}section.alt{background:var(--bg2)}.ic{font-size:26px;margin-bottom:8px}
+.price{font-size:2.2rem;font-weight:800}.card ul{padding-left:18px;margin:12px 0;color:var(--mu)}.pop{border-color:var(--pr);box-shadow:0 0 0 2px var(--pr)}
+details{border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:10px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--bd);padding:30px 0;color:var(--mu);font-size:14px}footer a{margin-right:16px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 12px}
+label{font-size:14px;font-weight:600}.auth{max-width:400px;margin:60px auto}.err{color:var(--bad);font-size:14px;min-height:20px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 60px)}.side{border-right:1px solid var(--bd);padding:18px 12px;background:var(--bg2)}
+.side a{display:block;padding:9px 12px;border-radius:10px;color:var(--tx);font-weight:500;transition:.15s}.side a:hover,.side a.on{background:var(--bg);color:var(--pr);box-shadow:var(--sh)}
+.main{padding:28px;min-width:0}.stat{font-size:1.9rem;font-weight:800;color:var(--prd)}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pr)}
+.q{border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--bg)}.opt{display:block;width:100%;text-align:left;padding:9px 12px;margin:6px 0;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);cursor:pointer;font:inherit}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.fc{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-size:1.15rem;padding:26px}
+.pill{background:var(--bg2);border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-size:12px;margin:2px;display:inline-block}
+.hide{display:none!important}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--bd);padding:8px}.side a{white-space:nowrap}.main{padding:18px}nav.top .links{display:none}}
+</style></head><body>
+<nav class="top"><div class="w"><a class="logo" href="#home">Study<b>Pilot</b> AI</a><span class="links row"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></span><span class="sp"></span><span id="navr"></span></div></nav>
+<div id="v"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/* ===== CONFIG: edit prices, limits and features here ===== */
+const CONFIG={currency:"$",period:"month",plans:{
+ free:{name:"Free",price:0,credits:10,docs:3,maxPages:30,tools:["theory","mcq"],perks:["10 AI credits / month","3 lecture uploads","Basic PDF processing (30 pages)","Theory questions and MCQs"]},
+ pro:{name:"Student Pro",price:9,credits:100,docs:25,maxPages:150,tools:["theory","mcq","flash","mock"],perks:["100 AI credits / month","25 lecture uploads","Advanced explanations","Flashcards and mock exams"]},
+ premium:{name:"Premium",price:19,credits:500,docs:200,maxPages:500,tools:["theory","mcq","flash","mock"],perks:["500 AI credits / month","Documents up to 500 pages","Advanced study tools","Priority processing where available"]}},
+ cost:{theory:1,mcq:1,flash:1,mock:2}};
+const TOOLS={theory:["Theory Questions","📝","Exam-style questions with detailed answers"],mcq:["MCQ Generator","✅","Four options, answer and explanation"],flash:["Flashcards","🗂️","Flip cards for quick revision"],mock:["Mock Exam","🎯","Timed-style test with scoring"]};
+/* ===== storage (guarded) ===== */
+const mem={};const L={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return mem[k]||null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}}};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const users=()=>L.get("sp_users")||{};let me=L.get("sp_session"),D=null,cur={doc:null};
+const load=()=>{D=me?(L.get("sp_d_"+me)||{plan:"free",credits:CONFIG.plans.free.credits,docs:[],sets:[]}):null};const save=()=>L.set("sp_d_"+me,D);
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const money=p=>p?CONFIG.currency+p+"/"+CONFIG.period:"Free";
+/* ===== views ===== */
+const PL=Object.entries(CONFIG.plans);
+const home=()=>`<header class="hero"><div class="w"><span class="tag">Turn your lecture notes into exam success</span>
+<h1>Your lectures. Your AI study partner. Better exam preparation.</h1><p class="mu">Upload a lecture PDF and get theory questions, MCQs, flashcards and mock exams in seconds, built for medical, nursing, science and engineering students.</p>
+<div class="row" style="justify-content:center"><a class="btn" href="#signup">Get Started Free</a><a class="btn o" href="#features">Explore Features</a></div></div></header>
+<section class="s"><div class="w"><h2>What is StudyPilot AI?</h2><p class="mu" style="max-width:720px">Most students re-read slides and hope. StudyPilot reads your lecture PDFs, finds the key concepts, and turns them into active-recall practice, the method research shows works best for exams.</p></div></section>
+<section class="s alt" id="features"><div class="w"><h2>Features</h2><div class="g g3">
+<div class="card"><div class="ic">📄</div><h3>AI PDF Analyzer</h3><p class="mu">Extracts text and highlights key topics from text-based PDFs.</p></div>
+<div class="card"><div class="ic">📝</div><h3>Theory Questions</h3><p class="mu">Exam-style questions with beginner or advanced answers. No duplicates.</p></div>
+<div class="card"><div class="ic">✅</div><h3>MCQ Generator</h3><p class="mu">Four options, plausible distractors, and explanations.</p></div>
+<div class="card"><div class="ic">🗂️</div><h3>Flashcards</h3><p class="mu">Tap to reveal answers for fast revision.</p></div>
+<div class="card"><div class="ic">🎯</div><h3>Mock Exams</h3><p class="mu">Take a test, get scored, review every explanation.</p></div></div></div></section>
+<section class="s"><div class="w"><h2>How it works</h2><div class="g g3"><div class="card"><b>1. Upload</b><p class="mu">Add your lecture PDF.</p></div><div class="card"><b>2. Generate</b><p class="mu">Pick a tool and how many items.</p></div><div class="card"><b>3. Revise</b><p class="mu">Study, test yourself, repeat.</p></div></div></div></section>
+<section class="s alt"><div class="w"><h2>Your dashboard</h2><div class="card"><div class="g g4"><div><span class="mu">Study sets</span><div class="stat">12</div></div><div><span class="mu">Credits left</span><div class="stat">84</div></div><div><span class="mu">Plan</span><div class="stat">Pro</div></div><div><span class="mu">Lectures</span><div class="stat">5</div></div></div><p class="mu" style="margin:14px 0 6px">Recent: Cardiovascular Physiology.pdf</p><div class="bar"><i style="width:70%"></i></div></div></div></section>
+<section class="s" id="pricing"><div class="w"><h2>Pricing</h2><div class="g g3">${PL.map(([k,p])=>`<div class="card ${k=="pro"?"pop":""}"><h3>${p.name}</h3><div class="price">${money(p.price)}</div><ul>${p.perks.map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn ${k=="pro"?"":"o"}" href="#signup">${p.price?"Choose "+p.name:"Start free"}</a></div>`).join("")}</div></div></section>
+<section class="s alt" id="faq"><div class="w" style="max-width:720px"><h2>FAQ</h2>
+<details><summary>Do scanned PDFs work?</summary><p class="mu">Not yet. Text-based PDFs are supported first.</p></details>
+<details><summary>Are the answers always correct?</summary><p class="mu">AI can make mistakes. Check important facts against your lecturer's material.</p></details>
+<details><summary>What is an AI credit?</summary><p class="mu">Each generation uses credits: 1 for theory, MCQs and flashcards; 2 for a mock exam.</p></details>
+<details><summary>Can I cancel anytime?</summary><p class="mu">Yes. Paid plans are monthly with no lock-in.</p></details></div></section>
+<footer><div class="w"><a href="#home">Contact</a><a href="#home">Privacy</a><a href="#home">Terms</a><p style="margin-top:12px">© 2026 StudyPilot AI. Not medical advice.</p></div></footer>`;
+const auth=m=>`<div class="auth card"><h2>${m=="login"?"Welcome back":"Create your account"}</h2><p class="mu">${m=="login"?"Log in to continue.":"Free plan, no card needed."}</p>
+${m=="signup"?'<label>Name</label><input id="an" autocomplete="name">':""}<label>Email</label><input id="ae" type="email" autocomplete="email"><label>Password (8+ characters)</label><input id="ap" type="password" autocomplete="${m=="login"?"current-password":"new-password"}">
+<div class="err" id="er"></div><button class="btn" style="width:100%" id="go">${m=="login"?"Log in":"Sign up"}</button>
+<p class="mu" style="margin-top:14px;font-size:14px">${m=="login"?'New here? <a href="#signup">Sign up</a>':'Have an account? <a href="#login">Log in</a>'}</p>
+<p class="mu" style="font-size:12px">Demo mode: accounts are stored only in this browser. A production launch needs a real auth backend.</p></div>`;
+const NAV=[["dashboard","🏠 Dashboard"],["lectures","📄 Lectures"],["theory","📝 Theory"],["mcq","✅ MCQs"],["flash","🗂️ Flashcards"],["mock","🎯 Mock Exam"],["account","⚙️ Account"]];
+const shell=(p,h)=>`<div class="app"><aside class="side">${NAV.map(([k,t])=>`<a href="#${k}" class="${k==p?"on":""}">${t}</a>`).join("")}</aside><main class="main">${h}</main></div>`;
+const PLAN=()=>CONFIG.plans[D.plan];
+const dash=()=>{const p=PLAN();return `<h2>Welcome back, ${esc(users()[me]?.name||"student")} 👋</h2><div class="g g4" style="margin:18px 0"><div class="card"><span class="mu">Study sets</span><div class="stat">${D.sets.length}</div></div>
+<div class="card"><span class="mu">AI credits left</span><div class="stat">${D.credits}</div><div class="bar"><i style="width:${Math.min(100,D.credits/p.credits*100)}%"></i></div></div>
+<div class="card"><span class="mu">Subscription</span><div class="stat">${p.name}</div><a href="#account">${D.plan=="premium"?"Manage":"Upgrade"}</a></div><div class="card"><span class="mu">Lectures</span><div class="stat">${D.docs.length}/${p.docs}</div></div></div>
+<h3>Quick tools</h3><div class="g g4">${Object.entries(TOOLS).map(([k,t])=>`<a class="card" href="#${k}" style="color:inherit"><div class="ic">${t[1]}</div><b>${t[0]}</b><div class="mu" style="font-size:13px">${t[2]}</div></a>`).join("")}</div>
+<h3 style="margin-top:26px">Recent lectures</h3>${D.docs.length?D.docs.slice(-4).reverse().map(d=>`<div class="card" style="margin-bottom:10px;padding:14px"><b>${esc(d.name)}</b> <span class="mu">· ${d.pages} pages</span></div>`).join(""):'<p class="mu">None yet. <a href="#lectures">Upload your first PDF</a>.</p>'}`};
+const lect=()=>`<h2>Lectures</h2><div class="card"><p class="mu">Upload a text-based PDF (limit on your plan: ${PLAN().maxPages} pages, ${PLAN().docs} documents).</p><input type="file" id="pdf" accept="application/pdf"><div class="err" id="er"></div><div id="up" class="mu"></div></div>
+<div style="margin-top:16px">${D.docs.map(d=>`<div class="card" style="margin-bottom:12px"><b>${esc(d.name)}</b><div class="mu" style="font-size:13px">${d.pages} pages · ${d.chars.toLocaleString()} characters · ${esc(d.date)}</div><div>${(d.topics||[]).map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</div></div>`).join("")}</div>`;
+const tool=k=>{const t=TOOLS[k],ok=PLAN().tools.includes(k);if(!ok)return `<h2>${t[0]}</h2><div class="card"><p>${t[0]} is available on Student Pro and Premium.</p><a class="btn" href="#account">See upgrade options</a></div>`;
+return `<h2>${t[1]} ${t[0]}</h2><div class="card"><div class="g g3"><div><label>Lecture</label><select id="sd">${D.docs.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("")}</select></div><div><label>How many</label><select id="sn">${[5,10,15,20].map(n=>`<option>${n}</option>`).join("")}</select></div>
+${k=="theory"||k=="mcq"?'<div><label>Explanation level</label><select id="sl"><option value="beginner-friendly">Beginner</option><option value="advanced">Advanced</option></select></div>':""}</div>
+${D.docs.length?"":'<p class="mu">Upload a lecture first.</p>'}<button class="btn" id="gen" ${D.docs.length?"":"disabled"}>Generate (${CONFIG.cost[k]} credit${CONFIG.cost[k]>1?"s":""})</button> <span class="mu">${D.credits} credits left</span><div class="err" id="er"></div></div><div id="out" style="margin-top:18px"></div>`};
+const acct=()=>`<h2>Account</h2><div class="card"><p><b>${esc(me)}</b><br><span class="mu">Plan: ${PLAN().name} · ${D.credits} credits left</span></p><div class="g g3">${PL.map(([k,p])=>`<div class="card ${k==D.plan?"pop":""}"><b>${p.name}</b><div class="price" style="font-size:1.5rem">${money(p.price)}</div><ul>${p.perks.map(x=>`<li>${x}</li>`).join("")}</ul>${k==D.plan?'<span class="pill">Current</span>':`<button class="btn s" data-plan="${k}">Switch (demo)</button>`}</div>`).join("")}</div><p class="mu" style="font-size:13px">Demo: switching plans does not charge. Connect a payment provider such as Stripe before launch.</p><button class="btn o" id="lo">Log out</button></div>`;
+/* ===== AI ===== */
+let SM=null;async function ai(prompt){if(!SM)SM=await claude.use("sample");if(!SM)throw new Error("AI is unavailable in this view.");return SM.json(prompt,{modelTier:"default"})}
+const ctx=d=>"LECTURE TEXT:\n"+d.text;
+async function generate(k){const d=D.docs.find(x=>x.id==$("#sd").value),n=+$("#sn").value,lv=$("#sl")?.value||"clear",c=CONFIG.cost[k],er=$("#er");
+if(D.credits<c){er.textContent="Not enough credits. Upgrade your plan.";return}
+const shape={theory:'[{"q":"","a":""}]',mcq:'[{"q":"","options":["","","",""],"answer":0,"why":""}]',flash:'[{"front":"","back":""}]',mock:'[{"q":"","options":["","","",""],"answer":0,"why":""}]'}[k];
+const b=$("#gen");b.disabled=true;b.textContent="Generating…";er.textContent="";
+try{const r=await ai(`You are an expert university tutor. Using ONLY the lecture below, create exactly ${n} ${{theory:"exam-style theory questions with detailed "+lv+" answers",mcq:"multiple-choice questions, 4 plausible options each, with "+lv+" explanations",flash:"concise flashcards",mock:"exam-style multiple-choice questions, 4 options, with explanations"}[k]}. No duplicates. Return ONLY JSON, no markdown: ${shape}. "answer" is the 0-based index of the correct option.\n\n${ctx(d)}`);
+const items=Array.isArray(r)?r:r.items||[];if(!items.length)throw new Error("No items returned");D.credits-=c;D.sets.push({type:k,doc:d.name,n:items.length,date:new Date().toLocaleDateString()});save();render[k](items);b.nextElementSibling.textContent=D.credits+" credits left"}
+catch(e){er.textContent="Generation failed: "+(e.message||e.code||"try again")}b.disabled=false;b.textContent=`Generate (${c} credit${c>1?"s":""})`}
+const render={theory:i=>{$("#out").innerHTML=i.map((x,n)=>`<div class="q"><b>${n+1}. ${esc(x.q)}</b><details><summary class="mu">Show answer</summary><p style="margin-top:8px;white-space:pre-wrap">${esc(x.a)}</p></details></div>`).join("")},
+mcq:i=>{$("#out").innerHTML=i.map((x,n)=>`<div class="q" data-a="${x.answer}"><b>${n+1}. ${esc(x.q)}</b>${x.options.map((o,j)=>`<button class="opt" data-j="${j}">${"ABCD"[j]}. ${esc(o)}</button>`).join("")}<div class="mu why hide" style="margin-top:8px">💡 ${esc(x.why)}</div></div>`).join("");
+$("#out").onclick=e=>{const o=e.target.closest(".opt");if(!o)return;const q=o.parentNode;if(q.dataset.done)return;q.dataset.done=1;q.querySelectorAll(".opt").forEach(b=>{if(+b.dataset.j==+q.dataset.a)b.classList.add("ok")});if(+o.dataset.j!=+q.dataset.a)o.classList.add("no");q.querySelector(".why").classList.remove("hide")}},
+flash:i=>{let n=0,f=0;const o=$("#out"),draw=()=>{o.innerHTML=`<div class="card fc" id="fcd">${esc(f?i[n].back:i[n].front)}</div><p class="mu" style="text-align:center">${f?"Answer":"Question"} · card ${n+1} of ${i.length} · tap card to flip</p><div class="row" style="justify-content:center"><button class="btn o s" id="pv">Previous</button><button class="btn s" id="nx">Next</button></div>`;$("#fcd").onclick=()=>{f=!f;draw()};$("#pv").onclick=()=>{n=(n+i.length-1)%i.length;f=0;draw()};$("#nx").onclick=()=>{n=(n+1)%i.length;f=0;draw()}};draw()},
+mock:i=>{const o=$("#out"),a={};o.innerHTML=i.map((x,n)=>`<div class="q"><b>${n+1}. ${esc(x.q)}</b>${x.options.map((t,j)=>`<button class="opt" data-n="${n}" data-j="${j}">${"ABCD"[j]}. ${esc(t)}</button>`).join("")}<div class="why hide mu" style="margin-top:8px"></div></div>`).join("")+'<button class="btn" id="sub">Submit exam</button><div id="res"></div>';
+o.onclick=e=>{const b=e.target.closest(".opt");if(b&&!o.dataset.done){a[b.dataset.n]=+b.dataset.j;b.parentNode.querySelectorAll(".opt").forEach(x=>x.style.borderColor="");b.style.borderColor="var(--pr)"}
+if(e.target.id=="sub"&&!o.dataset.done){o.dataset.done=1;let s=0;i.forEach((x,n)=>{const q=o.querySelectorAll(".q")[n];q.querySelectorAll(".opt").forEach(t=>{t.style.borderColor="";if(+t.dataset.j==x.answer)t.classList.add("ok");else if(a[n]==+t.dataset.j)t.classList.add("no")});if(a[n]==x.answer)s++;const w=q.querySelector(".why");w.textContent="💡 "+x.why;w.classList.remove("hide")});const p=Math.round(s/i.length*100);$("#res").innerHTML=`<div class="card" style="margin-top:14px"><div class="stat">${s} / ${i.length} (${p}%)</div><p class="mu">${p>=70?"Strong result. Review the ones you missed.":"Keep going. Read each explanation, then retry."}</p></div>`;e.target.remove()}}}};
+/* ===== PDF upload ===== */
+async function upload(f){const er=$("#er"),up=$("#up"),p=PLAN();er.textContent="";
+if(D.docs.length>=p.docs){er.textContent="Document limit reached for your plan.";return}
+if(f.size>25e6){er.textContent="File too large (25 MB max).";return}
+try{up.textContent="Reading PDF…";pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;if(pdf.numPages>p.maxPages){er.textContent=`This PDF has ${pdf.numPages} pages. Your plan allows ${p.maxPages}.`;up.textContent="";return}
+let t="";for(let i=1;i<=pdf.numPages&&t.length<30000;i++){const c=await(await pdf.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join(" ")+"\n"}
+t=t.replace(/\s+/g," ").trim();if(t.length<200){er.textContent="No readable text found. Scanned PDFs are not supported yet.";up.textContent="";return}
+const d={id:Date.now(),name:f.name,pages:pdf.numPages,chars:t.length,text:t.slice(0,14000),date:new Date().toLocaleDateString(),topics:[]};
+up.textContent="Identifying key topics…";try{const r=await ai(`List the 6 to 8 most important concepts in this lecture as a JSON array of short strings. Return ONLY JSON.\n\n${ctx(d)}`);d.topics=(Array.isArray(r)?r:r.topics||[]).slice(0,8).map(String)}catch(e){}
+D.docs.push(d);save();route()}catch(e){er.textContent="Could not read this PDF.";up.textContent=""}}
+/* ===== router ===== */
+function route(){const h=(location.hash||"#home").slice(1),pub=["home","features","pricing","faq"].includes(h),V=$("#v");
+if(!me&&!pub&&h!="login"&&h!="signup")return location.hash="#login";
+if(me&&(h=="login"||h=="signup"))return location.hash="#dashboard";
+$("#navr").innerHTML=me?`<a class="btn s" href="#dashboard">Dashboard</a>`:`<a href="#login" style="margin-right:12px">Log in</a><a class="btn s" href="#signup">Get started</a>`;
+if(pub){if(V.dataset.p!="home"){V.innerHTML=home();V.dataset.p="home"}const el=h!="home"&&document.getElementById(h);el?el.scrollIntoView():scrollTo(0,0);return}
+V.dataset.p=h;
+if(h=="login"||h=="signup"){V.innerHTML=auth(h);$("#go").onclick=()=>doAuth(h);return}
+load();V.innerHTML=shell(h,h=="dashboard"?dash():h=="lectures"?lect():h=="account"?acct():TOOLS[h]?tool(h):dash());
+if(h=="lectures")$("#pdf").onchange=e=>e.target.files[0]&&upload(e.target.files[0]);
+if(TOOLS[h]&&$("#gen"))$("#gen").onclick=()=>generate(h);
+if(h=="account"){$("#lo").onclick=()=>{me=null;L.set("sp_session",null);location.hash="#home"};V.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{D.plan=b.dataset.plan;D.credits=CONFIG.plans[D.plan].credits;save();route()})}}
+async function doAuth(m){const e=$("#ae").value.trim().toLowerCase(),p=$("#ap").value,er=$("#er"),U=users();
+if(!/^\S+@\S+\.\S+$/.test(e))return er.textContent="Enter a valid email.";if(p.length<8)return er.textContent="Password must be at least 8 characters.";
+const hp=await hash(p+e);if(m=="signup"){if(U[e])return er.textContent="Account already exists. Log in instead.";U[e]={name:$("#an").value.trim()||e.split("@")[0],hp};L.set("sp_users",U)}
+else if(!U[e]||U[e].hp!=hp)return er.textContent="Incorrect email or password.";
+me=e;L.set("sp_session",e);location.hash="#dashboard"}
+addEventListener("hashchange",route);route();
+</script></body></html>
